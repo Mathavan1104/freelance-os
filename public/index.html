@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance OS Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#182436; --ink-soft:#4a5a72; --ink-faint:#8b98ab;
+  --paper:#eef1f4; --card:#ffffff; --line:#dde3ea; --col:#f6f8fa;
+  --marigold:#e8a013; --marigold-soft:#fdf3dc;
+  --teal:#0f766e; --teal-soft:#e0f2f0;
+  --red:#c2410c; --red-soft:#fdeade;
+  --violet:#5b5bd6; --violet-soft:#e9e9fb;
+  --green:#15803d; --green-soft:#e2f3e8;
+  --pink:#be185d; --pink-soft:#fde8f3;
+  --sidebar:#182436; --sidebar-txt:#aebacb;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(24,36,54,.05),0 4px 16px rgba(24,36,54,.06);
+  --grid-dot:#dde3ea;
+}
+[data-theme="dark"]{
+  --ink:#e8edf4; --ink-soft:#a7b4c6; --ink-faint:#6d7f97;
+  --paper:#10161f; --card:#1a2230; --line:#2a3546; --col:#151d29;
+  --marigold-soft:#3a2f12; --teal-soft:#0f2f2b; --red-soft:#3a2012;
+  --violet-soft:#242449; --green-soft:#122d1c; --pink-soft:#3a1226;
+  --sidebar:#0c1219; --sidebar-txt:#8494aa;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 16px rgba(0,0,0,.25);
+  --grid-dot:#1c2531;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  background:var(--paper);
+  background-image:radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size:22px 22px;
+  color:var(--ink);font-size:15px;
+  transition:background .25s,color .25s;
+}
+.app{display:flex;min-height:100vh}
+
+/* ---------- Sidebar ---------- */
+.sidebar{width:216px;flex-shrink:0;background:var(--sidebar);color:#e8edf4;display:flex;flex-direction:column;padding:22px 14px;position:sticky;top:0;height:100vh}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em;padding:0 10px 4px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:10px;height:10px;border-radius:3px;background:var(--marigold);display:inline-block}
+.logo small{display:block;font-family:'Spline Sans Mono',monospace;font-weight:400;font-size:10px;color:#8ea0b8;letter-spacing:.14em;margin-top:2px}
+.nav{margin-top:26px;display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;background:none;border:none;color:var(--sidebar-txt);font-family:inherit;font-size:14px;font-weight:500;padding:10px 12px;border-radius:9px;cursor:pointer;text-align:left;width:100%;transition:background .15s,color .15s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.active{background:rgba(232,160,19,.14);color:var(--marigold)}
+.nav button .ic{width:18px;text-align:center;font-size:15px}
+.theme-btn{margin-top:14px;background:rgba(255,255,255,.06)!important;justify-content:center}
+.side-foot{margin-top:auto;padding:12px 10px;font-family:'Spline Sans Mono',monospace;font-size:10.5px;color:#6d7f97;line-height:1.7}
+
+/* ---------- Main ---------- */
+.main{flex:1;padding:30px 36px 90px;max-width:1160px;margin:0 auto;width:100%}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.page-head h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:27px;letter-spacing:-.02em}
+.page-head p{color:var(--ink-soft);margin-top:3px;font-size:14px}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font-family:inherit;font-size:14px;font-weight:600;border:none;cursor:pointer;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;transition:transform .1s,box-shadow .15s}
+.btn:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.btn:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
+.btn.gold{background:var(--marigold);color:#3a2a00}
+.btn.ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line)}
+.btn.small{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn.danger{background:var(--red-soft);color:var(--red)}
+.btn.teal{background:var(--teal);color:#fff}
+
+/* ---------- Cards & stats ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s}
+.stat:hover{transform:translateY(-2px)}
+.stat .label{font-family:'Spline Sans Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.stat .value{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:25px;margin-top:6px;letter-spacing:-.01em}
+.stat .sub{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+.stat .spark{position:absolute;right:10px;bottom:10px;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+.card h2{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.three-col{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+@media(max-width:640px){.three-col{grid-template-columns:1fr}}
+
+/* ---------- Charts ---------- */
+.chart-holder{position:relative}
+.chart-holder svg{width:100%;height:auto;display:block}
+.gridline{stroke:var(--line);stroke-width:1}
+.axis-lab{font-family:'Spline Sans Mono',monospace;font-size:10px;fill:var(--ink-faint)}
+.inc-line{fill:none;stroke:var(--marigold);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.exp-line{fill:none;stroke:var(--ink-faint);stroke-width:2;stroke-dasharray:5 5;stroke-linejoin:round}
+.dotpt{fill:var(--marigold);stroke:var(--card);stroke-width:2}
+.dotpt.e{fill:var(--ink-faint)}
+.guide{stroke:var(--ink-faint);stroke-width:1;stroke-dasharray:3 4;opacity:0}
+.tooltip{position:absolute;background:var(--ink);color:var(--paper);font-size:12px;padding:8px 12px;border-radius:9px;pointer-events:none;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;line-height:1.7;transform:translate(-50%,-110%)}
+.tooltip b{font-family:'Spline Sans Mono',monospace}
+.tooltip .tl{font-weight:700;font-family:'Bricolage Grotesque',sans-serif}
+.legend{display:flex;gap:14px;font-size:11.5px;color:var(--ink-soft);margin-top:10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--marigold)}
+.legend span.e::before{background:var(--ink-faint)}
+
+/* donut */
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.donut{flex-shrink:0}
+.donut .ctr-v{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:15px;fill:var(--ink)}
+.donut .ctr-l{font-family:'Spline Sans Mono',monospace;font-size:7.5px;letter-spacing:.1em;fill:var(--ink-faint)}
+.dlegend{display:flex;flex-direction:column;gap:7px;font-size:12px;min-width:0;flex:1}
+.dlegend .dl-row{display:flex;align-items:center;gap:7px}
+.dlegend .sw{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.dlegend .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink-soft)}
+.dlegend .vl{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--ink)}
+.donut path{transition:opacity .15s;cursor:pointer}
+.donut path:hover{opacity:.75}
+
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:8px}
+.frow2{display:flex;align-items:center;gap:10px}
+.frow2 .fl{width:86px;flex-shrink:0;font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);text-align:right}
+.frow2 .fb{height:26px;border-radius:7px;display:flex;align-items:center;padding:0 10px;font-size:11.5px;font-weight:600;color:#fff;min-width:34px;transition:width .6s cubic-bezier(.2,.8,.2,1);white-space:nowrap}
+.frow2 .fv{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--ink-soft)}
+
+/* ---------- Goal bar ---------- */
+.goalbar{height:12px;border-radius:99px;background:var(--col);overflow:hidden;margin-top:10px;border:1px solid var(--line)}
+.goalbar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),#14b8a6);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.goal-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-soft);margin-top:7px}
+.goal-meta b{font-family:'Spline Sans Mono',monospace}
+
+/* ---------- Tables ---------- */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-family:'Spline Sans Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr.rowlink{cursor:pointer}
+tr.rowlink:hover td{background:var(--col)}
+.money{font-family:'Spline Sans Mono',monospace;font-weight:600;font-size:13.5px;white-space:nowrap}
+.searchbar{margin-bottom:12px}
+.searchbar input{max-width:320px}
+
+/* ---------- Chips ---------- */
+.chip{display:inline-block;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:99px;cursor:pointer;user-select:none;white-space:nowrap}
+.chip.lead{background:var(--violet-soft);color:var(--violet)}
+.chip.proposal{background:var(--marigold-soft);color:#c98a00}
+.chip.progress{background:var(--teal-soft);color:var(--teal)}
+.chip.review{background:var(--pink-soft);color:var(--pink)}
+.chip.done{background:var(--green-soft);color:var(--green)}
+.chip.draft{background:var(--col);color:var(--ink-soft)}
+.chip.sent{background:var(--violet-soft);color:var(--violet)}
+.chip.paid{background:var(--green-soft);color:var(--green)}
+.chip.overdue{background:var(--red-soft);color:var(--red)}
+.chip.active{background:var(--teal-soft);color:var(--teal)}
+.chip.past{background:var(--col);color:var(--ink-soft)}
+.chip.static{cursor:default}
+[data-theme="dark"] .chip.paid,[data-theme="dark"] .chip.done{color:#4ade80}
+[data-theme="dark"] .chip.overdue{color:#fb923c}
+[data-theme="dark"] .chip.sent,[data-theme="dark"] .chip.lead{color:#a5b4fc}
+[data-theme="dark"] .chip.review{color:#f9a8d4}
+[data-theme="dark"] .chip.progress,[data-theme="dark"] .chip.active{color:#5eead4}
+
+/* ---------- Pipeline ---------- */
+.pipeline{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;overflow-x:auto}
+.pipe-col{background:var(--col);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:150px}
+.pipe-col h3{font-family:'Spline Sans Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);padding:2px 4px 8px;display:flex;justify-content:space-between}
+.pipe-col .colsum{font-family:'Spline Sans Mono',monospace;font-size:10px;color:var(--ink-faint);padding:0 4px 8px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:pointer;box-shadow:0 1px 2px rgba(24,36,54,.05)}
+.pcard:hover{border-color:var(--marigold)}
+.pcard .t{font-weight:600;font-size:13.5px;line-height:1.3}
+.pcard .c{font-size:12px;color:var(--ink-soft);margin-top:3px}
+.pcard .v{font-family:'Spline Sans Mono',monospace;font-size:12px;font-weight:600;margin-top:6px;color:var(--teal)}
+.pcard .dl{font-size:11px;margin-top:4px;color:var(--ink-faint)}
+.pcard .dl.warn{color:var(--red);font-weight:600}
+.pcard .mv{display:flex;gap:4px;margin-top:8px}
+.pcard .mv button{border:1px solid var(--line);background:var(--card);border-radius:6px;font-size:11px;padding:2px 8px;cursor:pointer;color:var(--ink-soft)}
+.pcard .mv button:hover{border-color:var(--ink);color:var(--ink)}
+
+/* ---------- Tasks ---------- */
+.task{display:flex;align-items:center;gap:12px;padding:10px 6px;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:none}
+.task input[type=checkbox]{width:17px;height:17px;accent-color:var(--teal);cursor:pointer;flex-shrink:0}
+.task .tt{flex:1;font-size:14px}
+.task.donetask .tt{text-decoration:line-through;color:var(--ink-faint)}
+.task .proj{font-size:11.5px;color:var(--ink-faint);font-family:'Spline Sans Mono',monospace}
+.task .del{background:none;border:none;color:var(--ink-faint);cursor:pointer;font-size:15px;padding:2px 6px;border-radius:6px}
+.task .del:hover{color:var(--red);background:var(--red-soft)}
+.addrow{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.addrow input,.addrow select{flex:1;min-width:140px}
+
+/* ---------- Forms / Modal ---------- */
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:var(--card);width:100%}
+textarea{resize:vertical;min-height:70px}
+.modal-bg{position:fixed;inset:0;background:rgba(10,16,25,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);border-radius:16px;width:100%;max-width:480px;padding:24px;max-height:88vh;overflow-y:auto;border:1px solid var(--line)}
+.modal.wide{max-width:640px}
+.modal h3{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;margin-bottom:16px}
+.field{margin-bottom:12px}
+.field label{display:block;font-family:'Spline Sans Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:5px}
+.frow{display:flex;gap:10px}
+.frow .field{flex:1}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.totline{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;color:var(--ink-soft)}
+.totline.grand{font-weight:700;color:var(--ink);border-top:1px solid var(--line);margin-top:5px;padding-top:9px;font-size:15px}
+.totline b{font-family:'Spline Sans Mono',monospace}
+
+/* ---------- Invoice preview ---------- */
+.inv-doc{border:1px solid var(--line);border-radius:12px;padding:26px;background:var(--card)}
+.inv-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.inv-top .biz{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px}
+.inv-top .meta{text-align:right;font-family:'Spline Sans Mono',monospace;font-size:12px;color:var(--ink-soft);line-height:1.8}
+.inv-top .meta .no{font-size:15px;font-weight:600;color:var(--ink)}
+.inv-parties{display:flex;gap:30px;margin-bottom:20px;font-size:13px;line-height:1.7;flex-wrap:wrap}
+.inv-parties .lbl{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+.inv-table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.inv-table th{border-bottom:2px solid var(--ink)}
+.inv-table td{border-bottom:1px solid var(--line)}
+.inv-totals{margin-left:auto;max-width:260px}
+.inv-foot{margin-top:22px;padding-top:14px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.inv-foot b{font-family:'Spline Sans Mono',monospace}
+.paid-stamp{display:inline-block;border:2.5px solid var(--green);color:var(--green);font-family:'Spline Sans Mono',monospace;font-weight:600;letter-spacing:.2em;padding:4px 14px;border-radius:8px;transform:rotate(-6deg);font-size:13px}
+
+.remind-box{background:var(--col);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13.5px;line-height:1.6;white-space:pre-wrap;margin:10px 0}
+
+/* ---------- Empty / toast / misc ---------- */
+.empty{text-align:center;padding:34px 16px;color:var(--ink-faint)}
+.empty .big{font-size:28px;margin-bottom:8px}
+.empty p{font-size:13.5px;max-width:340px;margin:0 auto;line-height:1.5}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-size:13.5px;transition:transform .3s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.view{display:none}
+.view.on{display:block;animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hint{font-size:12px;color:var(--ink-faint);margin-top:6px}
+.clientrank{display:flex;flex-direction:column;gap:9px}
+.crow{display:flex;align-items:center;gap:10px;font-size:13px}
+.crow .nm{width:110px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crow .trk{flex:1;height:9px;background:var(--col);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.crow .trk div{height:100%;background:var(--violet);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.crow .val{font-family:'Spline Sans Mono',monospace;font-size:11.5px;color:var(--ink-soft);width:70px;text-align:right}
+
+/* ---------- Calendar ---------- */
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.cal-title{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;font-weight:700;min-width:170px}
+.cal-nav{display:flex;gap:6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-dow{font-family:'Spline Sans Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);text-align:center;padding:4px 0}
+.cal-cell{background:var(--col);border:1px solid var(--line);border-radius:10px;min-height:96px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:border-color .12s}
+.cal-cell:hover{border-color:var(--marigold)}
+.cal-cell.other{opacity:.42}
+.cal-cell.today{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.cal-date{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--ink-soft)}
+.cal-cell.today .cal-date{color:var(--teal);font-weight:600}
+.cal-item{font-size:10.5px;font-weight:600;padding:2px 6px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.cal-item:hover{opacity:.8}
+.cal-more{font-size:10px;color:var(--ink-faint);padding-left:2px}
+.ev-meeting{background:var(--violet-soft);color:var(--violet)}
+.ev-call{background:var(--teal-soft);color:var(--teal)}
+.ev-delivery{background:var(--green-soft);color:var(--green)}
+.ev-personal{background:var(--pink-soft);color:var(--pink)}
+.ev-deadline{background:var(--red-soft);color:var(--red)}
+.ev-invoice{background:var(--marigold-soft);color:#c98a00}
+[data-theme="dark"] .ev-meeting{color:#a5b4fc}
+[data-theme="dark"] .ev-call{color:#5eead4}
+[data-theme="dark"] .ev-delivery{color:#4ade80}
+[data-theme="dark"] .ev-personal{color:#f9a8d4}
+[data-theme="dark"] .ev-invoice{color:#fbbf24}
+[data-theme="dark"] .ev-deadline{color:#fb923c}
+.week-row{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line);font-size:13.5px}
+.week-row:last-child{border-bottom:none}
+.week-day{font-family:'Spline Sans Mono',monospace;font-size:11px;color:var(--ink-faint);width:74px;flex-shrink:0}
+.week-row .cal-item{cursor:pointer}
+@media(max-width:640px){.cal-cell{min-height:64px;padding:4px}.cal-item{font-size:9px;padding:1px 4px}}
+
+/* ---------- Auth ---------- */
+.auth-screen{position:fixed;inset:0;background:var(--paper);background-image:radial-gradient(var(--grid-dot) 1px,transparent 1px);background-size:22px 22px;z-index:120;display:none;align-items:center;justify-content:center;padding:18px}
+.auth-card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);width:100%;max-width:380px;padding:30px 28px}
+.auth-error{color:var(--red);font-size:12.5px;min-height:18px;margin-top:2px}
+.auth-switch{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px}
+.auth-switch a{color:var(--teal);font-weight:600;text-decoration:none}
+
+/* ---------- Confetti ---------- */
+.confetti-bit{position:fixed;width:9px;height:9px;top:-12px;z-index:200;pointer-events:none;border-radius:2px;animation:cfall linear forwards}
+@keyframes cfall{to{transform:translateY(105vh) rotate(720deg);opacity:.7}}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.confetti-bit{display:none}}
+@media (max-width:820px){
+  .app{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:fixed;bottom:0;top:auto;flex-direction:row;align-items:center;padding:6px 6px;z-index:40}
+  .logo,.side-foot{display:none}
+  .nav{margin:0;flex-direction:row;width:100%;justify-content:space-around}
+  .nav button{flex-direction:column;gap:3px;font-size:9.5px;padding:7px 4px;width:auto}
+  .theme-btn{margin-top:0}
+  .main{padding:20px 16px 110px}
+  .pipeline{grid-template-columns:repeat(5,minmax(150px,1fr))}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  body{background:#fff}
+  .app,.toast{display:none!important}
+  .modal-bg{position:static;display:block!important;background:#fff;padding:0}
+  .modal{max-width:100%;max-height:none;box-shadow:none;padding:0;border-radius:0;overflow:visible;border:none}
+  .modal-actions,.modal h3{display:none}
+  .inv-doc{border:none;padding:10px;background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><span class="dot"></span><span>Freelance OS<small>PRO EDITION</small></span></div>
+    <nav class="nav">
+      <button data-view="dashboard" class="active"><span class="ic">◧</span>Dashboard</button>
+      <button data-view="clients"><span class="ic">◉</span>Clients</button>
+      <button data-view="projects"><span class="ic">▤</span>Pipeline</button>
+      <button data-view="invoices"><span class="ic">₹</span>Invoices</button>
+      <button data-view="expenses"><span class="ic">▾</span>Expenses</button>
+      <button data-view="tasks"><span class="ic">✓</span>Tasks</button>
+      <button data-view="calendar"><span class="ic">▦</span>Calendar</button>
+      <button data-view="settings"><span class="ic">⚙</span>Settings</button>
+      <button class="theme-btn" onclick="toggleTheme()" id="theme-btn"><span class="ic">☾</span><span id="theme-label">Dark mode</span></button>
+      <button class="theme-btn" onclick="signOut()"><span class="ic">⎋</span><span>Sign out</span></button>
+    </nav>
+    <div class="side-foot">Clients, projects,<br>money &amp; taxes —<br>one calm screen.</div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ================= DASHBOARD ================= -->
+    <section class="view on" id="view-dashboard">
+      <div class="page-head">
+        <div><h1 id="greet">Dashboard</h1><p id="today"></p></div>
+        <div class="head-actions"><button class="btn gold" onclick="openModal('invoice')">+ New invoice</button></div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="label">Income · this month</div><div class="value" data-count id="st-month">₹0</div><div class="sub" id="st-month-sub"></div><svg class="spark" id="spark-inc" width="72" height="26" viewBox="0 0 72 26"></svg></div>
+        <div class="stat"><div class="label">Profit · this month</div><div class="value" data-count id="st-profit">₹0</div><div class="sub" id="st-profit-sub"></div></div>
+        <div class="stat"><div class="label">Outstanding</div><div class="value" data-count id="st-out">₹0</div><div class="sub" id="st-out-sub"></div></div>
+        <div class="stat"><div class="label">Pipeline value</div><div class="value" data-count id="st-pipe">₹0</div><div class="sub">leads + proposals</div></div>
+      </div>
+      <div class="card" id="goal-card">
+        <h2>Monthly income goal</h2>
+        <div class="goalbar"><div class="fill" id="goal-fill" style="width:0%"></div></div>
+        <div class="goal-meta"><span id="goal-left"></span><b id="goal-right"></b></div>
+      </div>
+      <div class="card">
+        <h2>Cash flow · last 12 months <span style="font-weight:400;font-size:12px;color:var(--ink-faint)">hover for details</span></h2>
+        <div class="chart-holder" id="cashflow-holder">
+          <svg id="cashflow" viewBox="0 0 720 250" preserveAspectRatio="xMidYMid meet"></svg>
+          <div class="tooltip" id="cf-tip"></div>
+        </div>
+        <div class="legend"><span>Income (paid)</span><span class="e">Expenses</span></div>
+      </div>
+      <div class="three-col">
+        <div class="card"><h2>Invoices by status</h2><div class="donut-wrap" id="donut-inv"></div></div>
+        <div class="card"><h2>Expenses by category</h2><div class="donut-wrap" id="donut-exp"></div></div>
+        <div class="card"><h2>Pipeline funnel</h2><div class="funnel" id="funnel"></div></div>
+      </div>
+      <div class="two-col">
+        <div class="card"><h2>Coming up · next 7 days</h2><div id="week-ahead"></div></div>
+        <div class="card"><h2>Needs attention</h2><div id="attention"></div></div>
+      </div>
+      <div class="card"><h2>Top clients by revenue</h2><div class="clientrank" id="client-rank"></div></div>
+    </section>
+
+    <!-- ================= CLIENTS ================= -->
+    <section class="view" id="view-clients">
+      <div class="page-head">
+        <div><h1>Clients</h1><p>Everyone you work with, plus what they're worth to you.</p></div>
+        <div class="head-actions">
+          <button class="btn ghost" onclick="exportCSV('clients')">Export CSV</button>
+          <button class="btn" onclick="openModal('client')">+ Add client</button>
+        </div>
+      </div>
+      <div class="searchbar"><input id="client-search" placeholder="Search clients…" oninput="renderClients()"></div>
+      <div class="card table-wrap" id="clients-card"></div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section class="view" id="view-projects">
+      <div class="page-head">
+        <div><h1>Pipeline</h1><p>Lead → delivery. Tap a card to edit, → to move it forward.</p></div>
+        <div class="head-actions"><button class="btn" onclick="openModal('project')">+ Add project</button></div>
+      </div>
+      <div class="pipeline" id="pipeline"></div>
+    </section>
+
+    <!-- ================= INVOICES ================= -->
+    <section class="view" id="view-invoices">
+      <div class="page-head">
+        <div><h1>Invoices</h1><p>Tap a status to cycle Draft → Sent → Paid. View to print, ⏰ to draft a reminder.</p></div>
+        <div class="head-actions">
+          <button class="btn ghost" onclick="exportCSV('invoices')">Export CSV</button>
+          <button class="btn gold" onclick="openModal('invoice')">+ New invoice</button>
+        </div>
+      </div>
+      <div class="searchbar"><input id="inv-search" placeholder="Search by number, client or description…" oninput="renderInvoices()"></div>
+      <div class="card table-wrap" id="invoices-card"></div>
+    </section>
+
+    <!-- ================= EXPENSES ================= -->
+    <section class="view" id="view-expenses">
+      <div class="page-head">
+        <div><h1>Expenses</h1><p>Tools, ads, subscriptions — know your real profit, and keep records for ITR.</p></div>
+        <div class="head-actions">
+          <button class="btn ghost" onclick="exportCSV('expenses')">Export CSV</button>
+          <button class="btn" onclick="openModal('expense')">+ Add expense</button>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><div class="label">This month</div><div class="value" id="ex-month">₹0</div><div class="sub" id="ex-month-sub"></div></div>
+        <div class="stat"><div class="label">This year</div><div class="value" id="ex-year">₹0</div><div class="sub">deductible against income</div></div>
+      </div>
+      <div class="card table-wrap" id="expenses-card"></div>
+    </section>
+
+    <!-- ================= TASKS ================= -->
+    <section class="view" id="view-tasks">
+      <div class="page-head"><div><h1>Tasks</h1><p>Small steps that ship projects.</p></div></div>
+      <div class="card">
+        <div id="task-list"></div>
+        <div class="addrow">
+          <input id="task-input" placeholder="Add a task and press Enter…" onkeydown="if(event.key==='Enter')addTask()">
+          <select id="task-proj"></select>
+          <button class="btn small" onclick="addTask()">Add</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CALENDAR ================= -->
+    <section class="view" id="view-calendar">
+      <div class="page-head">
+        <div><h1>Calendar</h1><p>Deadlines, invoice due dates and your own events. Tap a day to add something.</p></div>
+        <div class="head-actions">
+          <button class="btn ghost" onclick="exportICS()">Export .ics</button>
+          <button class="btn" onclick="openEventModal(null)">+ Add event</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cal-head">
+          <div class="cal-title" id="cal-title"></div>
+          <div class="cal-nav">
+            <button class="btn small ghost" onclick="calMove(-1)">←</button>
+            <button class="btn small ghost" onclick="calToday()">Today</button>
+            <button class="btn small ghost" onclick="calMove(1)">→</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <span class="cal-item ev-meeting">Meeting</span>
+          <span class="cal-item ev-call">Call</span>
+          <span class="cal-item ev-delivery">Delivery</span>
+          <span class="cal-item ev-personal">Personal</span>
+          <span class="cal-item ev-deadline">Project deadline</span>
+          <span class="cal-item ev-invoice">Invoice due</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="view" id="view-settings">
+      <div class="page-head"><div><h1>Settings</h1><p>Your details appear on every invoice you print.</p></div></div>
+      <div class="card">
+        <h2>Business profile</h2>
+        <div class="frow">
+          <div class="field"><label>Your name</label><input id="set-name" placeholder="Mathavan R"></div>
+          <div class="field"><label>Business name</label><input id="set-biz" placeholder="Hustlancer Studio"></div>
+        </div>
+        <div class="field"><label>Address / city</label><input id="set-addr" placeholder="Tiruppur, Tamil Nadu"></div>
+        <div class="frow">
+          <div class="field"><label>Email</label><input id="set-email" placeholder="you@email.com"></div>
+          <div class="field"><label>Phone</label><input id="set-phone" placeholder="+91 …"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>GSTIN (optional)</label><input id="set-gstin" placeholder="Leave blank if not registered"></div>
+          <div class="field"><label>Default GST rate</label><select id="set-gst"><option value="0">0% — not registered</option><option value="18">18% — standard services</option><option value="5">5%</option><option value="12">12%</option></select></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>UPI ID (for payments)</label><input id="set-upi" placeholder="name@okaxis"></div>
+          <div class="field"><label>Monthly income goal (₹)</label><input id="set-goal" type="number" min="0" placeholder="50000"></div>
+        </div>
+        <div class="field"><label>Payment terms note</label><input id="set-terms" placeholder="Payment due within 7 days via UPI or bank transfer."></div>
+        <button class="btn" onclick="saveSettings()">Save settings</button>
+      </div>
+      <div class="card">
+        <h2>Backup &amp; restore</h2>
+        <p style="font-size:13.5px;color:var(--ink-soft);margin-bottom:12px">Download everything as a JSON file, or restore from a previous backup. Do this monthly — your data, your responsibility.</p>
+        <div class="head-actions">
+          <button class="btn ghost" onclick="backupJSON()">Download backup</button>
+          <button class="btn ghost" onclick="document.getElementById('restore-file').click()">Restore from file</button>
+          <input type="file" id="restore-file" accept=".json" style="display:none" onchange="restoreJSON(this)">
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= AUTH ================= -->
+<div class="auth-screen" id="auth-screen">
+  <div class="auth-card">
+    <div class="logo" style="justify-content:center;padding-bottom:14px"><span class="dot"></span><span style="color:var(--ink)">Freelance OS<small>PRO EDITION</small></span></div>
+    <h3 id="auth-title" style="font-family:'Bricolage Grotesque',sans-serif;text-align:center;margin-bottom:16px">Welcome back</h3>
+    <div class="field"><label>Email</label><input id="auth-email" type="email" placeholder="you@email.com" autocomplete="email"></div>
+    <div class="field"><label>Password</label><input id="auth-pass" type="password" placeholder="At least 8 characters" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitAuth()"></div>
+    <div class="auth-error" id="auth-error"></div>
+    <button class="btn gold" style="width:100%;margin-top:6px" id="auth-btn" onclick="submitAuth()">Sign in</button>
+    <p class="auth-switch" id="auth-switch">New here? <a href="#" onclick="setAuthMode('register');return false">Create an account</a></p>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal-box"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =============== state & storage =============== */
+const PIPE_STAGES=[["lead","Lead"],["proposal","Proposal"],["progress","In progress"],["review","Review"],["done","Done"]];
+const PIPE_COLORS={lead:"#5b5bd6",proposal:"#e8a013",progress:"#0f766e",review:"#be185d",done:"#15803d"};
+const INV_STATUSES=["draft","sent","paid"];
+const INV_COLORS={draft:"#8b98ab",sent:"#5b5bd6",paid:"#15803d",overdue:"#c2410c"};
+const EXP_CATS=["Software & tools","Ads & marketing","Internet & phone","Equipment","Travel","Outsourcing","Other"];
+const EXP_COLORS=["#5b5bd6","#e8a013","#0f766e","#be185d","#c2410c","#0e7490","#8b98ab"];
+const EV_TYPES=[["meeting","Meeting"],["call","Call"],["delivery","Delivery"],["personal","Personal"]];
+let S={clients:[],projects:[],invoices:[],expenses:[],tasks:[],events:[],invSeq:1,
+  settings:{name:"",biz:"",addr:"",email:"",phone:"",gstin:"",gst:0,upi:"",goal:0,terms:"Payment due within 7 days via UPI or bank transfer.",theme:"light"}};
+let editing=null;
+
+/* =============== API client & auth =============== */
+let TOKEN=localStorage.getItem("fos_token")||"";
+async function api(path,opts={}){
+  const r=await fetch("/api"+path,{
+    ...opts,
+    headers:{"Content-Type":"application/json",...(TOKEN?{"Authorization":"Bearer "+TOKEN}:{}),...(opts.headers||{})}
+  });
+  if(r.status===401){showAuth();throw new Error("unauthorized")}
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(data.error||"Request failed");
+  return data;
+}
+function showAuth(){document.getElementById("auth-screen").style.display="flex"}
+function hideAuth(){document.getElementById("auth-screen").style.display="none"}
+let authMode="login";
+function setAuthMode(m){
+  authMode=m;
+  document.getElementById("auth-title").textContent=m==="login"?"Welcome back":"Create your account";
+  document.getElementById("auth-btn").textContent=m==="login"?"Sign in":"Create account";
+  document.getElementById("auth-switch").innerHTML=m==="login"
+    ?`New here? <a href="#" onclick="setAuthMode('register');return false">Create an account</a>`
+    :`Already have an account? <a href="#" onclick="setAuthMode('login');return false">Sign in</a>`;
+  document.getElementById("auth-error").textContent="";
+}
+async function submitAuth(){
+  const email=document.getElementById("auth-email").value.trim();
+  const password=document.getElementById("auth-pass").value;
+  const err=document.getElementById("auth-error");
+  err.textContent="";
+  try{
+    const d=await api("/auth/"+(authMode==="login"?"login":"register"),{method:"POST",body:JSON.stringify({email,password})});
+    TOKEN=d.token;localStorage.setItem("fos_token",TOKEN);
+    hideAuth();await load();
+    toast(authMode==="login"?"Signed in":"Account created — welcome!");
+  }catch(e){err.textContent=e.message}
+}
+function signOut(){
+  TOKEN="";localStorage.removeItem("fos_token");
+  S={clients:[],projects:[],invoices:[],expenses:[],tasks:[],events:[],invSeq:1,
+    settings:{name:"",biz:"",addr:"",email:"",phone:"",gstin:"",gst:0,upi:"",goal:0,terms:"Payment due within 7 days via UPI or bank transfer.",theme:S.settings.theme||"light"}};
+  renderAll();showAuth();
+}
+
+async function load(){
+  if(!TOKEN){showAuth();applyTheme();renderAll();return}
+  try{
+    const d=await api("/sync");
+    S=Object.assign(S,d);
+    S.settings=Object.assign({name:"",biz:"",addr:"",email:"",phone:"",gstin:"",gst:0,upi:"",goal:0,terms:"Payment due within 7 days via UPI or bank transfer.",theme:"light"},d.settings||{});
+    S.expenses=S.expenses||[];
+    S.events=S.events||[];
+    S.invoices.forEach(i=>{if(i.subtotal===undefined){i.subtotal=+i.amount||0;i.gst=0}});
+    hideAuth();
+  }catch(e){/* 401 already routed to auth screen */}
+  applyTheme();fillSettingsForm();renderAll();
+}
+let saveTimer=null,saving=false;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    if(!TOKEN)return;
+    try{saving=true;await api("/sync",{method:"PUT",body:JSON.stringify(S)})}
+    catch(e){if(e.message!=="unauthorized")toast("Couldn't save — check connection")}
+    finally{saving=false}
+  },350);
+}
+
+
+/* =============== helpers =============== */
+const $=id=>document.getElementById(id);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmt=n=>"₹"+Math.round(Number(n||0)).toLocaleString("en-IN");
+const kfmt=n=>n>=100000?"₹"+(n/100000).toFixed(1).replace(/\.0$/,"")+"L":n>=1000?"₹"+(n/1000).toFixed(1).replace(/\.0$/,"")+"k":"₹"+Math.round(n);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const client=id=>S.clients.find(x=>x.id===id);
+const clientName=id=>{const c=client(id);return c?c.name:"—"};
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2400)}
+function monthKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+const invTotal=i=>Math.round((+i.subtotal||0)*(1+(+i.gst||0)/100));
+function invEffectiveStatus(inv){
+  if(inv.status!=="sent")return inv.status;
+  if(inv.due&&new Date(inv.due)<new Date(new Date().toDateString()))return "overdue";
+  return "sent";
+}
+
+/* =============== theme =============== */
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme",S.settings.theme||"light");
+  const dark=S.settings.theme==="dark";
+  $("theme-label").textContent=dark?"Light mode":"Dark mode";
+  $("theme-btn").querySelector(".ic").textContent=dark?"☀":"☾";
+}
+function toggleTheme(){
+  S.settings.theme=S.settings.theme==="dark"?"light":"dark";
+  applyTheme();save();renderDashboard();
+}
+
+/* =============== count-up animation =============== */
+const lastVals={};
+function setMoney(id,val){
+  const el=$(id);
+  const prev=lastVals[id]??0;
+  lastVals[id]=val;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce||prev===val){el.textContent=fmt(val);return}
+  const start=performance.now(),dur=550,from=prev;
+  function step(t){
+    const p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=fmt(from+(val-from)*e);
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* =============== confetti =============== */
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const colors=["#e8a013","#0f766e","#5b5bd6","#be185d","#15803d","#f97316"];
+  for(let i=0;i<70;i++){
+    const b=document.createElement("div");
+    b.className="confetti-bit";
+    b.style.left=Math.random()*100+"vw";
+    b.style.background=colors[i%colors.length];
+    b.style.animationDuration=(1.6+Math.random()*1.6)+"s";
+    b.style.animationDelay=(Math.random()*.4)+"s";
+    b.style.width=b.style.height=(6+Math.random()*6)+"px";
+    if(Math.random()>.5)b.style.borderRadius="50%";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),3800);
+  }
+}
+
+/* =============== navigation =============== */
+document.querySelectorAll(".nav button[data-view]").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+    $("view-"+b.dataset.view).classList.add("on");
+  });
+});
+
+/* =============== dashboard =============== */
+function renderAll(){renderDashboard();renderClients();renderPipeline();renderInvoices();renderExpenses();renderTasks();renderCalendar();renderWeek()}
+
+let cfData=[];
+function renderDashboard(){
+  const now=new Date(),mk=monthKey(now);
+  $("today").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const paid=S.invoices.filter(i=>i.status==="paid");
+  const monthPaid=paid.filter(i=>i.paidOn&&i.paidOn.startsWith(mk));
+  const monthIncome=monthPaid.reduce((a,i)=>a+invTotal(i),0);
+  setMoney("st-month",monthIncome);
+  $("st-month-sub").textContent=monthPaid.length+" invoice"+(monthPaid.length===1?"":"s")+" paid";
+
+  const monthExp=S.expenses.filter(e=>e.date&&e.date.startsWith(mk)).reduce((a,e)=>a+ +e.amount,0);
+  const profit=monthIncome-monthExp;
+  setMoney("st-profit",profit);
+  $("st-profit-sub").textContent=fmt(monthExp)+" spent";
+  $("st-profit").style.color=profit<0?"var(--red)":"inherit";
+
+  const out=S.invoices.filter(i=>i.status==="sent");
+  const outSum=out.reduce((a,i)=>a+invTotal(i),0);
+  const overdue=out.filter(i=>invEffectiveStatus(i)==="overdue").length;
+  setMoney("st-out",outSum);
+  $("st-out-sub").textContent=overdue?overdue+" overdue — chase them":"nothing overdue";
+
+  const pipe=S.projects.filter(p=>["lead","proposal"].includes(p.stage)).reduce((a,p)=>a+ +(p.value||0),0);
+  setMoney("st-pipe",pipe);
+
+  // goal
+  const goal=+S.settings.goal||0;
+  if(goal>0){
+    const pct=Math.min(monthIncome/goal*100,100);
+    $("goal-fill").style.width=pct+"%";
+    $("goal-left").textContent=Math.round(pct)+"% of "+fmt(goal);
+    $("goal-right").textContent=monthIncome>=goal?"Goal hit 🎉":fmt(goal-monthIncome)+" to go";
+  }else{
+    $("goal-fill").style.width="0%";
+    $("goal-left").textContent="Set a monthly goal in Settings";
+    $("goal-right").textContent="";
+  }
+
+  // 12-month cashflow data
+  cfData=[];
+  for(let i=11;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    cfData.push({key:monthKey(d),label:d.toLocaleDateString("en-IN",{month:"short"}),full:d.toLocaleDateString("en-IN",{month:"long",year:"numeric"}),inc:0,exp:0});
+  }
+  paid.forEach(i=>{if(!i.paidOn)return;const m=cfData.find(m=>i.paidOn.startsWith(m.key));if(m)m.inc+=invTotal(i)});
+  S.expenses.forEach(e=>{if(!e.date)return;const m=cfData.find(m=>e.date.startsWith(m.key));if(m)m.exp+= +e.amount});
+  drawCashflow();
+  drawSparkline();
+  drawInvoiceDonut();
+  drawExpenseDonut();
+  drawFunnel();
+  drawRank(paid);
+  drawAttention();
+}
+
+/* ---- 12-month SVG line chart with tooltip ---- */
+function drawCashflow(){
+  const svg=$("cashflow");
+  const W=720,H=250,padL=52,padR=14,padT=16,padB=30;
+  const iw=W-padL-padR,ih=H-padT-padB;
+  const max=Math.max(...cfData.map(m=>Math.max(m.inc,m.exp)),1000);
+  const nice=Math.pow(10,Math.floor(Math.log10(max)));
+  const top=Math.ceil(max/nice)*nice;
+  const X=i=>padL+(cfData.length===1?iw/2:i/(cfData.length-1)*iw);
+  const Y=v=>padT+ih-(v/top)*ih;
+  let g="";
+  for(let i=0;i<=4;i++){
+    const v=top/4*i,y=Y(v);
+    g+=`<line class="gridline" x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}"/>`;
+    g+=`<text class="axis-lab" x="${padL-8}" y="${y+3}" text-anchor="end">${kfmt(v)}</text>`;
+  }
+  cfData.forEach((m,i)=>{g+=`<text class="axis-lab" x="${X(i)}" y="${H-10}" text-anchor="middle">${m.label}</text>`});
+  const incPts=cfData.map((m,i)=>`${X(i)},${Y(m.inc)}`).join(" ");
+  const expPts=cfData.map((m,i)=>`${X(i)},${Y(m.exp)}`).join(" ");
+  const area=`M${X(0)},${Y(cfData[0].inc)} `+cfData.map((m,i)=>`L${X(i)},${Y(m.inc)}`).join(" ")+` L${X(cfData.length-1)},${padT+ih} L${X(0)},${padT+ih} Z`;
+  let dots="";
+  cfData.forEach((m,i)=>{
+    dots+=`<circle class="dotpt" cx="${X(i)}" cy="${Y(m.inc)}" r="3.5"/>`;
+    dots+=`<circle class="dotpt e" cx="${X(i)}" cy="${Y(m.exp)}" r="3"/>`;
+  });
+  svg.innerHTML=`
+    <defs><linearGradient id="incgrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8a013" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#e8a013" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${g}
+    <path d="${area}" fill="url(#incgrad)"/>
+    <polyline class="exp-line" points="${expPts}"/>
+    <polyline class="inc-line" points="${incPts}"/>
+    <line class="guide" id="cf-guide" y1="${padT}" y2="${padT+ih}" x1="0" x2="0"/>
+    ${dots}
+    <rect x="${padL}" y="${padT}" width="${iw}" height="${ih}" fill="transparent" id="cf-hit"/>`;
+  const holder=$("cashflow-holder"),tip=$("cf-tip"),guide=svg.querySelector("#cf-guide");
+  const hit=svg.querySelector("#cf-hit");
+  function move(ev){
+    const r=svg.getBoundingClientRect();
+    const cx=(ev.touches?ev.touches[0].clientX:ev.clientX);
+    const sx=(cx-r.left)/r.width*W;
+    let idx=Math.round((sx-padL)/iw*(cfData.length-1));
+    idx=Math.max(0,Math.min(cfData.length-1,idx));
+    const m=cfData[idx];
+    guide.setAttribute("x1",X(idx));guide.setAttribute("x2",X(idx));guide.style.opacity=1;
+    tip.innerHTML=`<div class="tl">${m.full}</div>In: <b>${fmt(m.inc)}</b><br>Out: <b>${fmt(m.exp)}</b><br>Net: <b>${fmt(m.inc-m.exp)}</b>`;
+    const hr=holder.getBoundingClientRect();
+    tip.style.left=(X(idx)/W*hr.width)+"px";
+    tip.style.top=(Y(Math.max(m.inc,m.exp))/H*hr.height)+"px";
+    tip.style.opacity=1;
+  }
+  function leave(){tip.style.opacity=0;guide.style.opacity=0}
+  hit.onmousemove=move;hit.onmouseleave=leave;
+  hit.ontouchstart=move;hit.ontouchmove=move;hit.ontouchend=leave;
+}
+
+/* ---- sparkline in income stat ---- */
+function drawSparkline(){
+  const last6=cfData.slice(-6);
+  const max=Math.max(...last6.map(m=>m.inc),1);
+  const pts=last6.map((m,i)=>`${4+i/(last6.length-1)*64},${22-(m.inc/max)*18}`).join(" ");
+  $("spark-inc").innerHTML=`<polyline points="${pts}" fill="none" stroke="var(--marigold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+/* ---- donut builder ---- */
+function donutSVG(segments,centerTop,centerBottom){
+  // segments: [{v,color,label}]
+  const total=segments.reduce((a,s)=>a+s.v,0);
+  if(!total)return null;
+  const R=44,C=2*Math.PI*R;
+  let off=0,paths="";
+  segments.forEach(s=>{
+    const frac=s.v/total,len=frac*C;
+    paths+=`<circle r="${R}" cx="60" cy="60" fill="none" stroke="${s.color}" stroke-width="16"
+      stroke-dasharray="${len-1.5} ${C-len+1.5}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)">
+      <title>${esc(s.label)}: ${fmt(s.v)} (${Math.round(frac*100)}%)</title></circle>`;
+    off+=len;
+  });
+  return `<svg class="donut" width="120" height="120" viewBox="0 0 120 120">
+    ${paths}
+    <text class="ctr-v" x="60" y="58" text-anchor="middle">${centerTop}</text>
+    <text class="ctr-l" x="60" y="72" text-anchor="middle">${centerBottom}</text>
+  </svg>`;
+}
+function donutLegend(segments){
+  const total=segments.reduce((a,s)=>a+s.v,0);
+  return `<div class="dlegend">${segments.map(s=>`
+    <div class="dl-row"><span class="sw" style="background:${s.color}"></span>
+    <span class="nm">${esc(s.label)}</span><span class="vl">${fmt(s.v)}</span></div>`).join("")}</div>`;
+}
+
+function drawInvoiceDonut(){
+  const el=$("donut-inv");
+  const sums={draft:0,sent:0,paid:0,overdue:0};
+  S.invoices.forEach(i=>{sums[invEffectiveStatus(i)]+=invTotal(i)});
+  const segs=[["paid","Paid"],["sent","Sent"],["overdue","Overdue"],["draft","Draft"]]
+    .filter(([k])=>sums[k]>0).map(([k,l])=>({v:sums[k],color:INV_COLORS[k],label:l}));
+  if(!segs.length){el.innerHTML=`<div class="empty" style="padding:18px"><p>No invoices yet.</p></div>`;return}
+  const total=segs.reduce((a,s)=>a+s.v,0);
+  el.innerHTML=donutSVG(segs,kfmt(total),"BILLED")+donutLegend(segs);
+}
+function drawExpenseDonut(){
+  const el=$("donut-exp");
+  const yr=String(new Date().getFullYear());
+  const sums={};
+  S.expenses.filter(e=>e.date&&e.date.startsWith(yr)).forEach(e=>{sums[e.cat]=(sums[e.cat]||0)+ +e.amount});
+  const segs=Object.entries(sums).sort((a,b)=>b[1]-a[1])
+    .map(([cat,v],i)=>({v,color:EXP_COLORS[EXP_CATS.indexOf(cat)>=0?EXP_CATS.indexOf(cat):i%EXP_COLORS.length],label:cat}));
+  if(!segs.length){el.innerHTML=`<div class="empty" style="padding:18px"><p>No expenses logged this year.</p></div>`;return}
+  const total=segs.reduce((a,s)=>a+s.v,0);
+  el.innerHTML=donutSVG(segs,kfmt(total),"THIS YEAR")+donutLegend(segs);
+}
+
+/* ---- pipeline funnel ---- */
+function drawFunnel(){
+  const el=$("funnel");
+  if(!S.projects.length){el.innerHTML=`<div class="empty" style="padding:18px"><p>Add projects to see your funnel.</p></div>`;return}
+  const rows=PIPE_STAGES.map(([k,l])=>{
+    const ps=S.projects.filter(p=>p.stage===k);
+    return {k,l,n:ps.length,v:ps.reduce((a,p)=>a+ +(p.value||0),0)};
+  });
+  const maxN=Math.max(...rows.map(r=>r.n),1);
+  el.innerHTML=rows.map(r=>`
+    <div class="frow2">
+      <span class="fl">${r.l}</span>
+      <div class="fb" style="width:${Math.max(r.n/maxN*100,10)}%;background:${PIPE_COLORS[r.k]}">${r.n||""}</div>
+      <span class="fv">${r.v?kfmt(r.v):""}</span>
+    </div>`).join("");
+}
+
+/* ---- rank + attention ---- */
+function drawRank(paid){
+  const rev={};
+  paid.forEach(i=>{if(i.clientId)rev[i.clientId]=(rev[i.clientId]||0)+invTotal(i)});
+  const ranked=Object.entries(rev).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const rmax=ranked.length?ranked[0][1]:1;
+  $("client-rank").innerHTML=ranked.length?ranked.map(([cid,v])=>`
+    <div class="crow"><span class="nm">${esc(clientName(cid))}</span>
+    <div class="trk"><div style="width:${v/rmax*100}%"></div></div>
+    <span class="val">${fmt(v)}</span></div>`).join("")
+    :`<div class="empty" style="padding:20px"><p>Once invoices get paid, your best clients show up here.</p></div>`;
+}
+function drawAttention(){
+  const items=[];
+  S.invoices.forEach(i=>{if(invEffectiveStatus(i)==="overdue")items.push(`<div class="task"><span class="chip overdue static">Overdue</span><span class="tt">${esc(i.number)} · ${esc(clientName(i.clientId))} · <b class="money">${fmt(invTotal(i))}</b></span><button class="btn small ghost" onclick="openReminder('${i.id}')">Remind</button></div>`)});
+  const todayKey=dateKey(new Date());
+  S.events.filter(ev=>ev.date===todayKey).forEach(ev=>items.push(`<div class="task"><span class="chip static ev-${esc(ev.type)}" style="cursor:pointer" onclick="openEventModal('${ev.id}')">Today</span><span class="tt">${esc(ev.title)}${ev.time?" · "+esc(fmtTime(ev.time)):""}${ev.clientId?" · "+esc(clientName(ev.clientId)):""}</span></div>`));
+  S.projects.filter(p=>p.stage==="review").forEach(p=>items.push(`<div class="task"><span class="chip review static">Review</span><span class="tt">${esc(p.name)} is waiting on client feedback</span></div>`));
+  S.projects.filter(p=>p.stage==="proposal").forEach(p=>items.push(`<div class="task"><span class="chip proposal static">Proposal</span><span class="tt">Follow up with ${esc(clientName(p.clientId))} on “${esc(p.name)}”</span></div>`));
+  S.projects.forEach(p=>{
+    if(p.deadline&&p.stage!=="done"){
+      const days=Math.ceil((new Date(p.deadline)-new Date(new Date().toDateString()))/86400000);
+      if(days<0)items.push(`<div class="task"><span class="chip overdue static">Late</span><span class="tt">${esc(p.name)} was due ${-days} day${days===-1?"":"s"} ago</span></div>`);
+      else if(days<=3)items.push(`<div class="task"><span class="chip proposal static">Due soon</span><span class="tt">${esc(p.name)} due in ${days} day${days===1?"":"s"}</span></div>`);
+    }
+  });
+  $("attention").innerHTML=items.length?items.join(""):`<div class="empty"><div class="big">☀</div><p>All clear. Nothing overdue, nothing stuck. Go find the next lead.</p></div>`;
+}
+
+
+/* =============== calendar =============== */
+let calCursor=new Date();calCursor.setDate(1);
+let pendingDate=null;
+const pad2=n=>String(n).padStart(2,"0");
+const dateKey=d=>d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
+function fmtTime(t){ // "14:30" -> "2:30 pm"
+  if(!t)return"";const[h,m]=t.split(":").map(Number);
+  const ap=h>=12?"pm":"am";const hh=h%12||12;
+  return hh+(m?":"+pad2(m):"")+" "+ap;
+}
+function itemsFor(key){
+  const items=[];
+  S.events.filter(ev=>ev.date===key)
+    .sort((a,b)=>(a.time||"99").localeCompare(b.time||"99"))
+    .forEach(ev=>items.push({cls:"ev-"+(ev.type||"meeting"),label:(ev.time?fmtTime(ev.time)+" ":"")+ev.title,
+      click:`openEventModal('${ev.id}')`}));
+  S.projects.filter(p=>p.deadline===key&&p.stage!=="done")
+    .forEach(p=>items.push({cls:"ev-deadline",label:"⚑ "+p.name,click:`openModal('project','${p.id}')`}));
+  S.invoices.filter(i=>i.due===key&&i.status!=="paid")
+    .forEach(i=>items.push({cls:"ev-invoice",label:"₹ "+i.number+" due",click:`openModal('invoice','${i.id}')`}));
+  return items;
+}
+function renderCalendar(){
+  const y=calCursor.getFullYear(),m=calCursor.getMonth();
+  $("cal-title").textContent=calCursor.toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+  const first=new Date(y,m,1).getDay(); // 0=Sun
+  const todayK=dateKey(new Date());
+  let html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d=>`<div class="cal-dow">${d}</div>`).join("");
+  for(let i=0;i<42;i++){
+    const d=new Date(y,m,1-first+i);
+    const key=dateKey(d);
+    const other=d.getMonth()!==m;
+    const items=itemsFor(key);
+    const shown=items.slice(0,3);
+    html+=`<div class="cal-cell ${other?"other":""} ${key===todayK?"today":""}" onclick="openEventModal(null,'${key}')">
+      <span class="cal-date">${d.getDate()}</span>
+      ${shown.map(it=>`<span class="cal-item ${it.cls}" onclick="event.stopPropagation();${it.click}">${esc(it.label)}</span>`).join("")}
+      ${items.length>3?`<span class="cal-more">+${items.length-3} more</span>`:""}
+    </div>`;
+  }
+  $("cal-grid").innerHTML=html;
+}
+function calMove(d){calCursor.setMonth(calCursor.getMonth()+d);renderCalendar()}
+function calToday(){calCursor=new Date();calCursor.setDate(1);renderCalendar()}
+
+function renderWeek(){
+  const rows=[];
+  const now=new Date();
+  for(let i=0;i<7;i++){
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+    const key=dateKey(d);
+    itemsFor(key).forEach(it=>rows.push(`<div class="week-row">
+      <span class="week-day">${i===0?"Today":i===1?"Tomorrow":d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric"})}</span>
+      <span class="cal-item ${it.cls}" onclick="${it.click}">${esc(it.label)}</span>
+    </div>`));
+  }
+  $("week-ahead").innerHTML=rows.length?rows.join(""):`<div class="empty"><div class="big">▦</div><p>A clear week. Add meetings and calls from the Calendar tab so nothing sneaks up on you.</p></div>`;
+}
+
+function openEventModal(id,date){
+  editing={type:"event",id:id||null};
+  pendingDate=date||null;
+  const ev=id?S.events.find(x=>x.id===id):{};
+  const box=$("modal-box");
+  box.className="modal";
+  box.innerHTML=`<h3>${id?"Edit event":"Add event"}</h3>
+    <div class="field"><label>Title</label><input id="f-title" value="${esc(ev.title||"")}" placeholder="Kickoff call with Priya"></div>
+    <div class="frow">
+      <div class="field"><label>Date</label><input id="f-date" type="date" value="${ev.date||pendingDate||dateKey(new Date())}"></div>
+      <div class="field"><label>Time (optional)</label><input id="f-time" type="time" value="${ev.time||""}"></div>
+    </div>
+    <div class="frow">
+      <div class="field"><label>Type</label><select id="f-type">${EV_TYPES.map(([k,l])=>`<option value="${k}" ${ev.type===k?"selected":""}>${l}</option>`).join("")}</select></div>
+      <div class="field"><label>Client (optional)</label><select id="f-client">${clientOptions(ev.clientId)}</select></div>
+    </div>
+    <div class="field"><label>Note</label><input id="f-note" value="${esc(ev.note||"")}" placeholder="Agenda, meeting link…"></div>
+    ${modalActions(id)}`;
+  $("modal-bg").classList.add("open");
+  setTimeout(()=>{$("f-title").focus()},50);
+}
+
+/* ---- .ics export ---- */
+function icsEscape(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
+function exportICS(){
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//FreelanceOS//EN","CALSCALE:GREGORIAN"];
+  const stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
+  const add=(uid,date,time,title,desc)=>{
+    L.push("BEGIN:VEVENT","UID:"+uid+"@freelance-os","DTSTAMP:"+stamp);
+    if(time){const dt=date.replace(/-/g,"")+"T"+time.replace(":","")+"00";L.push("DTSTART:"+dt)}
+    else L.push("DTSTART;VALUE=DATE:"+date.replace(/-/g,""));
+    L.push("SUMMARY:"+icsEscape(title));
+    if(desc)L.push("DESCRIPTION:"+icsEscape(desc));
+    L.push("END:VEVENT");
+  };
+  S.events.forEach(ev=>add(ev.id,ev.date,ev.time,ev.title,(ev.clientId?clientName(ev.clientId)+". ":"")+(ev.note||"")));
+  S.projects.filter(p=>p.deadline&&p.stage!=="done").forEach(p=>add("dl-"+p.id,p.deadline,null,"Deadline: "+p.name,clientName(p.clientId)));
+  S.invoices.filter(i=>i.due&&i.status!=="paid").forEach(i=>add("inv-"+i.id,i.due,null,"Invoice "+i.number+" due — "+fmt(invTotal(i)),clientName(i.clientId)));
+  L.push("END:VCALENDAR");
+  if(L.length<=6){toast("Nothing on the calendar to export yet");return}
+  download("freelance-os-calendar.ics",L.join("\r\n"),"text/calendar");
+  toast("Calendar exported — import it in Google Calendar");
+}
+
+/* =============== clients =============== */
+function renderClients(){
+  const el=$("clients-card");
+  const q=($("client-search").value||"").toLowerCase();
+  const paid=S.invoices.filter(i=>i.status==="paid");
+  const rev=cid=>paid.filter(i=>i.clientId===cid).reduce((a,i)=>a+invTotal(i),0);
+  const list=S.clients.filter(c=>!q||(c.name+" "+(c.company||"")+" "+(c.email||"")).toLowerCase().includes(q));
+  if(!S.clients.length){el.innerHTML=`<div class="empty"><div class="big">◉</div><p>No clients yet. Add your first one — even a lead you're still talking to counts.</p></div>`;return}
+  if(!list.length){el.innerHTML=`<div class="empty"><p>No clients match “${esc(q)}”.</p></div>`;return}
+  el.innerHTML=`<table><thead><tr><th>Name</th><th>Company</th><th>Contact</th><th>Lifetime ₹</th><th>Status</th><th></th></tr></thead><tbody>
+  ${list.map(c=>`<tr class="rowlink" onclick="openModal('client','${c.id}')">
+    <td><b>${esc(c.name)}</b></td>
+    <td>${esc(c.company||"—")}</td>
+    <td style="color:var(--ink-soft)">${esc(c.email||c.phone||"—")}</td>
+    <td class="money">${fmt(rev(c.id))}</td>
+    <td><span class="chip static ${c.status==="active"?"active":"past"}">${c.status==="active"?"Active":"Past"}</span></td>
+    <td style="text-align:right;color:var(--ink-faint)">›</td>
+  </tr>`).join("")}</tbody></table>`;
+}
+
+/* =============== pipeline =============== */
+function renderPipeline(){
+  const el=$("pipeline");
+  el.innerHTML=PIPE_STAGES.map(([key,label],idx)=>{
+    const cards=S.projects.filter(p=>p.stage===key);
+    const sum=cards.reduce((a,p)=>a+ +(p.value||0),0);
+    return `<div class="pipe-col"><h3>${label}<span>${cards.length||""}</span></h3>
+      ${sum?`<div class="colsum">${fmt(sum)}</div>`:""}
+      ${cards.map(p=>{
+        let dl="";
+        if(p.deadline&&key!=="done"){
+          const days=Math.ceil((new Date(p.deadline)-new Date(new Date().toDateString()))/86400000);
+          dl=`<div class="dl ${days<=3?"warn":""}">${days<0?(-days)+"d late":days===0?"due today":"due in "+days+"d"}</div>`;
+        }
+        return `<div class="pcard" onclick="openModal('project','${p.id}')">
+          <div class="t">${esc(p.name)}</div>
+          <div class="c">${esc(clientName(p.clientId))}</div>
+          ${p.value?`<div class="v">${fmt(p.value)}</div>`:""}
+          ${dl}
+          <div class="mv" onclick="event.stopPropagation()">
+            ${idx>0?`<button onclick="moveProject('${p.id}',-1)" aria-label="Move back">←</button>`:""}
+            ${idx<4?`<button onclick="moveProject('${p.id}',1)" aria-label="Move forward">→</button>`:""}
+          </div>
+        </div>`}).join("")||`<div style="padding:14px 6px;font-size:12px;color:var(--ink-faint)">Empty</div>`}
+    </div>`}).join("");
+}
+function moveProject(id,dir){
+  const p=S.projects.find(x=>x.id===id);if(!p)return;
+  const i=PIPE_STAGES.findIndex(s=>s[0]===p.stage);
+  p.stage=PIPE_STAGES[Math.min(Math.max(i+dir,0),4)][0];
+  if(p.stage==="done")toast("Delivered 🎉 — now invoice it");
+  save();renderAll();
+}
+
+/* =============== invoices =============== */
+function renderInvoices(){
+  const el=$("invoices-card");
+  const q=($("inv-search").value||"").toLowerCase();
+  if(!S.invoices.length){el.innerHTML=`<div class="empty"><div class="big">₹</div><p>No invoices yet. The fastest way to feel like a real business is to send one.</p></div>`;return}
+  const list=[...S.invoices].sort((a,b)=>(b.created||"").localeCompare(a.created||""))
+    .filter(i=>!q||(i.number+" "+clientName(i.clientId)+" "+(i.desc||"")).toLowerCase().includes(q));
+  if(!list.length){el.innerHTML=`<div class="empty"><p>No invoices match “${esc(q)}”.</p></div>`;return}
+  el.innerHTML=`<table><thead><tr><th>No.</th><th>Client</th><th>For</th><th>Total</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>
+  ${list.map(i=>{const st=invEffectiveStatus(i);return `<tr>
+    <td class="money">${esc(i.number)}</td>
+    <td>${esc(clientName(i.clientId))}</td>
+    <td style="color:var(--ink-soft)">${esc(i.desc||"—")}</td>
+    <td class="money">${fmt(invTotal(i))}${+i.gst?`<span style="color:var(--ink-faint);font-weight:400"> incl GST</span>`:""}</td>
+    <td style="color:var(--ink-soft)">${i.due?new Date(i.due).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"—"}</td>
+    <td><span class="chip ${st}" onclick="cycleInvoice('${i.id}')">${st[0].toUpperCase()+st.slice(1)}</span></td>
+    <td style="text-align:right;white-space:nowrap">
+      <button class="btn small ghost" onclick="openPreview('${i.id}')">View</button>
+      ${st==="sent"||st==="overdue"?`<button class="btn small ghost" onclick="openReminder('${i.id}')" title="Draft payment reminder">⏰</button>`:""}
+      <button class="btn small ghost" onclick="openModal('invoice','${i.id}')">Edit</button>
+    </td>
+  </tr>`}).join("")}</tbody></table>`;
+}
+function cycleInvoice(id){
+  const inv=S.invoices.find(x=>x.id===id);if(!inv)return;
+  const i=INV_STATUSES.indexOf(inv.status);
+  inv.status=INV_STATUSES[(i+1)%3];
+  if(inv.status==="paid"){inv.paidOn=new Date().toISOString().slice(0,10);toast("Paid — "+fmt(invTotal(inv))+" in the books");confetti()}
+  else inv.paidOn=null;
+  save();renderAll();
+}
+
+/* =============== expenses =============== */
+function renderExpenses(){
+  const now=new Date(),mk=monthKey(now),yr=String(now.getFullYear());
+  const m=S.expenses.filter(e=>e.date&&e.date.startsWith(mk)).reduce((a,e)=>a+ +e.amount,0);
+  const y=S.expenses.filter(e=>e.date&&e.date.startsWith(yr)).reduce((a,e)=>a+ +e.amount,0);
+  $("ex-month").textContent=fmt(m);
+  $("ex-month-sub").textContent=S.expenses.filter(e=>e.date&&e.date.startsWith(mk)).length+" entries";
+  $("ex-year").textContent=fmt(y);
+  const el=$("expenses-card");
+  if(!S.expenses.length){el.innerHTML=`<div class="empty"><div class="big">▾</div><p>Track every business expense — Canva, hosting, Meta ads. Come ITR time, these reduce your taxable income.</p></div>`;return}
+  const list=[...S.expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  el.innerHTML=`<table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th><th></th></tr></thead><tbody>
+  ${list.map(e=>`<tr>
+    <td style="color:var(--ink-soft);white-space:nowrap">${e.date?new Date(e.date).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"—"}</td>
+    <td>${esc(e.cat)}</td>
+    <td style="color:var(--ink-soft)">${esc(e.note||"—")}</td>
+    <td class="money">${fmt(e.amount)}</td>
+    <td style="text-align:right"><button class="btn small ghost" onclick="openModal('expense','${e.id}')">Edit</button></td>
+  </tr>`).join("")}</tbody></table>`;
+}
+
+/* =============== tasks =============== */
+function renderTasks(){
+  const list=$("task-list");
+  const open=S.tasks.filter(t=>!t.done),done=S.tasks.filter(t=>t.done);
+  const row=t=>{const p=S.projects.find(x=>x.id===t.projId);return `
+    <div class="task ${t.done?"donetask":""}">
+      <input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${t.id}')" aria-label="Mark done">
+      <span class="tt">${esc(t.text)}</span>
+      ${p?`<span class="proj">${esc(p.name)}</span>`:""}
+      <button class="del" onclick="delTask('${t.id}')" aria-label="Delete task">✕</button>
+    </div>`};
+  list.innerHTML=(open.length||done.length)?[...open,...done].map(row).join(""):`<div class="empty"><div class="big">✓</div><p>Nothing here. Add the very next physical action for your most important project.</p></div>`;
+  $("task-proj").innerHTML=`<option value="">No project</option>`+S.projects.filter(p=>p.stage!=="done").map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");
+}
+function addTask(){
+  const v=$("task-input").value.trim();if(!v)return;
+  S.tasks.push({id:uid(),text:v,projId:$("task-proj").value||null,done:false});
+  $("task-input").value="";save();renderTasks();
+}
+function toggleTask(id){const t=S.tasks.find(x=>x.id===id);if(t){t.done=!t.done;save();renderTasks()}}
+function delTask(id){S.tasks=S.tasks.filter(t=>t.id!==id);save();renderTasks()}
+
+/* =============== settings =============== */
+function fillSettingsForm(){
+  const s=S.settings;
+  $("set-name").value=s.name;$("set-biz").value=s.biz;$("set-addr").value=s.addr;
+  $("set-email").value=s.email;$("set-phone").value=s.phone;$("set-gstin").value=s.gstin;
+  $("set-gst").value=String(s.gst||0);$("set-upi").value=s.upi;$("set-goal").value=s.goal||"";
+  $("set-terms").value=s.terms;
+}
+function saveSettings(){
+  const theme=S.settings.theme;
+  S.settings={name:$("set-name").value.trim(),biz:$("set-biz").value.trim(),addr:$("set-addr").value.trim(),
+    email:$("set-email").value.trim(),phone:$("set-phone").value.trim(),gstin:$("set-gstin").value.trim(),
+    gst:+$("set-gst").value||0,upi:$("set-upi").value.trim(),goal:+$("set-goal").value||0,terms:$("set-terms").value.trim(),theme};
+  save();renderAll();toast("Settings saved");
+}
+
+/* =============== export / backup =============== */
+function download(name,content,type){
+  const blob=new Blob([content],{type});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function csvCell(v){v=String(v??"");return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCSV(kind){
+  let rows=[];
+  if(kind==="clients")rows=[["Name","Company","Email","Phone","Status","Notes"]].concat(S.clients.map(c=>[c.name,c.company,c.email,c.phone,c.status,c.notes]));
+  if(kind==="invoices")rows=[["Number","Client","Description","Subtotal","GST %","Total","Status","Due","Paid on"]].concat(S.invoices.map(i=>[i.number,clientName(i.clientId),i.desc,i.subtotal,i.gst,invTotal(i),invEffectiveStatus(i),i.due||"",i.paidOn||""]));
+  if(kind==="expenses")rows=[["Date","Category","Note","Amount"]].concat(S.expenses.map(e=>[e.date,e.cat,e.note,e.amount]));
+  if(rows.length<=1){toast("Nothing to export yet");return}
+  download("freelance-os-"+kind+".csv",rows.map(r=>r.map(csvCell).join(",")).join("\n"),"text/csv");
+  toast("CSV downloaded");
+}
+function backupJSON(){
+  download("freelance-os-backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(S,null,2),"application/json");
+  toast("Backup downloaded — keep it safe");
+}
+function restoreJSON(input){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!d.clients||!d.invoices)throw new Error("bad file");
+      S=Object.assign(S,d);
+      save();applyTheme();fillSettingsForm();renderAll();toast("Backup restored");
+    }catch(e){toast("That file doesn't look like a Freelance OS backup")}
+  };
+  r.readAsText(f);input.value="";
+}
+
+/* =============== invoice preview & reminder =============== */
+function openPreview(id){
+  const i=S.invoices.find(x=>x.id===id);if(!i)return;
+  editing={type:"preview",id};
+  const s=S.settings,c=client(i.clientId),st=invEffectiveStatus(i);
+  const gstAmt=Math.round((+i.subtotal||0)*(+i.gst||0)/100);
+  $("modal-box").className="modal wide";
+  $("modal-box").innerHTML=`<h3>Invoice ${esc(i.number)}</h3>
+  <div class="inv-doc">
+    <div class="inv-top">
+      <div>
+        <div class="biz">${esc(s.biz||s.name||"Your business name")}</div>
+        <div style="font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin-top:4px">
+          ${esc(s.name)}${s.addr?"<br>"+esc(s.addr):""}${s.email?"<br>"+esc(s.email):""}${s.phone?"<br>"+esc(s.phone):""}
+          ${s.gstin?"<br>GSTIN: "+esc(s.gstin):""}
+        </div>
+      </div>
+      <div class="meta">
+        <div class="no">${esc(i.number)}</div>
+        <div>Date: ${i.created?new Date(i.created).toLocaleDateString("en-IN"):new Date().toLocaleDateString("en-IN")}</div>
+        ${i.due?`<div>Due: ${new Date(i.due).toLocaleDateString("en-IN")}</div>`:""}
+        ${st==="paid"?`<div style="margin-top:8px"><span class="paid-stamp">PAID</span></div>`:""}
+      </div>
+    </div>
+    <div class="inv-parties">
+      <div><div class="lbl">Billed to</div><b>${esc(c?c.name:"—")}</b>${c&&c.company?"<br>"+esc(c.company):""}${c&&c.email?"<br>"+esc(c.email):""}</div>
+    </div>
+    <table class="inv-table">
+      <thead><tr><th>Description</th><th style="text-align:right">Amount</th></tr></thead>
+      <tbody><tr><td>${esc(i.desc||"Professional services")}</td><td class="money" style="text-align:right">${fmt(i.subtotal)}</td></tr></tbody>
+    </table>
+    <div class="inv-totals">
+      <div class="totline"><span>Subtotal</span><b>${fmt(i.subtotal)}</b></div>
+      ${+i.gst?`<div class="totline"><span>GST @ ${i.gst}%</span><b>${fmt(gstAmt)}</b></div>`:""}
+      <div class="totline grand"><span>Total due</span><b>${fmt(invTotal(i))}</b></div>
+    </div>
+    <div class="inv-foot">
+      ${s.terms?esc(s.terms)+"<br>":""}
+      ${s.upi?`Pay via UPI: <b>${esc(s.upi)}</b>`:""}
+    </div>
+  </div>
+  <div class="modal-actions">
+    <button class="btn small ghost" onclick="closeModal()">Close</button>
+    <button class="btn small teal" onclick="window.print()">Print / Save as PDF</button>
+  </div>`;
+  $("modal-bg").classList.add("open");
+}
+
+function openReminder(id){
+  const i=S.invoices.find(x=>x.id===id);if(!i)return;
+  editing={type:"reminder",id};
+  const c=client(i.clientId),s=S.settings,st=invEffectiveStatus(i);
+  const days=i.due?Math.ceil((new Date(new Date().toDateString())-new Date(i.due))/86400000):0;
+  const firstName=c?c.name.split(" ")[0]:"there";
+  const msg=st==="overdue"
+    ?`Hi ${firstName}, hope you're doing well! Just a gentle reminder that invoice ${i.number} for ${fmt(invTotal(i))} was due ${days===1?"yesterday":days+" days ago"}. ${s.upi?"You can pay via UPI to "+s.upi+". ":""}Do let me know if you need me to resend the invoice or if anything is holding it up. Thanks! — ${s.name||"Me"}`
+    :`Hi ${firstName}, sharing invoice ${i.number} for ${fmt(invTotal(i))}${i.due?", due by "+new Date(i.due).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):""}. ${s.upi?"You can pay via UPI to "+s.upi+". ":""}Thanks for the opportunity to work together! — ${s.name||"Me"}`;
+  $("modal-box").className="modal";
+  $("modal-box").innerHTML=`<h3>Payment reminder</h3>
+    <p style="font-size:13px;color:var(--ink-soft)">Polite but clear — copy this into WhatsApp or email.</p>
+    <div class="remind-box" id="remind-text">${esc(msg)}</div>
+    <div class="modal-actions">
+      <button class="btn small ghost" onclick="closeModal()">Close</button>
+      <button class="btn small" onclick="copyReminder()">Copy message</button>
+    </div>`;
+  $("modal-bg").classList.add("open");
+}
+function copyReminder(){
+  const txt=$("remind-text").textContent;
+  const done=()=>toast("Copied — paste it in WhatsApp");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+  }else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy");done()}catch(e){toast("Select and copy manually")}
+  ta.remove();
+}
+
+/* =============== modals (CRUD) =============== */
+function clientOptions(sel){return `<option value="">— select client —</option>`+S.clients.map(c=>`<option value="${c.id}" ${c.id===sel?"selected":""}>${esc(c.name)}</option>`).join("")}
+
+function openModal(type,id){
+  editing={type,id:id||null};
+  const box=$("modal-box");
+  box.className="modal";
+  if(type==="client"){
+    const c=id?S.clients.find(x=>x.id===id):{};
+    box.innerHTML=`<h3>${id?"Edit client":"Add client"}</h3>
+      <div class="field"><label>Name</label><input id="f-name" value="${esc(c.name||"")}" placeholder="Priya Sharma"></div>
+      <div class="field"><label>Company</label><input id="f-company" value="${esc(c.company||"")}" placeholder="Sharma Textiles"></div>
+      <div class="frow">
+        <div class="field"><label>Email</label><input id="f-email" value="${esc(c.email||"")}"></div>
+        <div class="field"><label>Phone</label><input id="f-phone" value="${esc(c.phone||"")}"></div>
+      </div>
+      <div class="field"><label>Status</label><select id="f-status"><option value="active" ${c.status!=="past"?"selected":""}>Active</option><option value="past" ${c.status==="past"?"selected":""}>Past</option></select></div>
+      <div class="field"><label>Notes</label><textarea id="f-notes" placeholder="How you met, what they care about, payment habits…">${esc(c.notes||"")}</textarea></div>
+      ${modalActions(id)}`;
+  }
+  if(type==="project"){
+    const p=id?S.projects.find(x=>x.id===id):{};
+    box.innerHTML=`<h3>${id?"Edit project":"Add project"}</h3>
+      <div class="field"><label>Project name</label><input id="f-name" value="${esc(p.name||"")}" placeholder="5-page WordPress site"></div>
+      <div class="field"><label>Client</label><select id="f-client">${clientOptions(p.clientId)}</select><div class="hint">No clients yet? Add one from the Clients tab first.</div></div>
+      <div class="frow">
+        <div class="field"><label>Value (₹)</label><input id="f-value" type="number" min="0" value="${p.value||""}" placeholder="25000"></div>
+        <div class="field"><label>Stage</label><select id="f-stage">${PIPE_STAGES.map(([k,l])=>`<option value="${k}" ${p.stage===k?"selected":""}>${l}</option>`).join("")}</select></div>
+      </div>
+      <div class="field"><label>Deadline</label><input id="f-deadline" type="date" value="${p.deadline||""}"></div>
+      <div class="field"><label>Notes</label><textarea id="f-notes" placeholder="Scope, deadline, what's agreed…">${esc(p.notes||"")}</textarea></div>
+      ${modalActions(id)}`;
+  }
+  if(type==="invoice"){
+    const inv=id?S.invoices.find(x=>x.id===id):{};
+    const num=inv.number||("INV-"+String(S.invSeq).padStart(3,"0"));
+    const gst=inv.gst!==undefined?inv.gst:(+S.settings.gst||0);
+    box.innerHTML=`<h3>${id?"Edit invoice":"New invoice"}</h3>
+      <div class="frow">
+        <div class="field"><label>Number</label><input id="f-number" value="${esc(num)}"></div>
+        <div class="field"><label>Subtotal (₹)</label><input id="f-subtotal" type="number" min="0" value="${inv.subtotal||""}" placeholder="15000" oninput="updateInvTotals()"></div>
+      </div>
+      <div class="field"><label>Client</label><select id="f-client">${clientOptions(inv.clientId)}</select></div>
+      <div class="field"><label>For</label><input id="f-desc" value="${esc(inv.desc||"")}" placeholder="Website design — milestone 1"></div>
+      <div class="frow">
+        <div class="field"><label>GST</label><select id="f-gst" onchange="updateInvTotals()">
+          <option value="0" ${gst==0?"selected":""}>0% — no GST</option>
+          <option value="5" ${gst==5?"selected":""}>5%</option>
+          <option value="12" ${gst==12?"selected":""}>12%</option>
+          <option value="18" ${gst==18?"selected":""}>18%</option>
+        </select></div>
+        <div class="field"><label>Due date</label><input id="f-due" type="date" value="${inv.due||""}"></div>
+      </div>
+      <div class="field"><label>Status</label><select id="f-status">${INV_STATUSES.map(s=>`<option value="${s}" ${inv.status===s?"selected":""}>${s[0].toUpperCase()+s.slice(1)}</option>`).join("")}</select></div>
+      <div id="inv-totline"></div>
+      ${modalActions(id)}`;
+    updateInvTotals();
+  }
+  if(type==="expense"){
+    const e=id?S.expenses.find(x=>x.id===id):{};
+    box.innerHTML=`<h3>${id?"Edit expense":"Add expense"}</h3>
+      <div class="frow">
+        <div class="field"><label>Amount (₹)</label><input id="f-amount" type="number" min="0" value="${e.amount||""}" placeholder="499"></div>
+        <div class="field"><label>Date</label><input id="f-date" type="date" value="${e.date||new Date().toISOString().slice(0,10)}"></div>
+      </div>
+      <div class="field"><label>Category</label><select id="f-cat">${EXP_CATS.map(c=>`<option ${e.cat===c?"selected":""}>${c}</option>`).join("")}</select></div>
+      <div class="field"><label>Note</label><input id="f-note" value="${esc(e.note||"")}" placeholder="Canva Pro monthly"></div>
+      ${modalActions(id)}`;
+  }
+  $("modal-bg").classList.add("open");
+  setTimeout(()=>{const f=box.querySelector("input");if(f)f.focus()},50);
+}
+function modalActions(id){
+  return `<div class="modal-actions">
+    ${id?`<button class="btn small danger" onclick="deleteRecord()">Delete</button>`:""}
+    <button class="btn small ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn small" onclick="saveModal()">Save</button>
+  </div>`;
+}
+function updateInvTotals(){
+  const sub=+($("f-subtotal")?.value||0),gst=+($("f-gst")?.value||0);
+  const g=Math.round(sub*gst/100);
+  $("inv-totline").innerHTML=sub?`
+    <div class="totline"><span>Subtotal</span><b>${fmt(sub)}</b></div>
+    ${gst?`<div class="totline"><span>GST @ ${gst}%</span><b>${fmt(g)}</b></div>`:""}
+    <div class="totline grand"><span>Client pays</span><b>${fmt(sub+g)}</b></div>`:"";
+}
+function closeModal(){$("modal-bg").classList.remove("open");editing=null}
+
+function saveModal(){
+  const{type,id}=editing;
+  if(type==="client"){
+    const rec=id?S.clients.find(x=>x.id===id):{id:uid()};
+    rec.name=$("f-name").value.trim();
+    if(!rec.name){toast("Client needs a name");return}
+    rec.company=$("f-company").value.trim();rec.email=$("f-email").value.trim();
+    rec.phone=$("f-phone").value.trim();rec.status=$("f-status").value;rec.notes=$("f-notes").value;
+    if(!id)S.clients.push(rec);
+  }
+  if(type==="project"){
+    const rec=id?S.projects.find(x=>x.id===id):{id:uid()};
+    rec.name=$("f-name").value.trim();
+    if(!rec.name){toast("Project needs a name");return}
+    rec.clientId=$("f-client").value||null;
+    rec.value=+$("f-value").value||0;rec.stage=$("f-stage").value;
+    rec.deadline=$("f-deadline").value||null;rec.notes=$("f-notes").value;
+    if(!id)S.projects.push(rec);
+  }
+  if(type==="invoice"){
+    const rec=id?S.invoices.find(x=>x.id===id):{id:uid(),created:new Date().toISOString()};
+    rec.number=$("f-number").value.trim()||("INV-"+String(S.invSeq).padStart(3,"0"));
+    rec.subtotal=+$("f-subtotal").value||0;
+    if(!rec.subtotal){toast("Invoice needs an amount");return}
+    rec.gst=+$("f-gst").value||0;
+    rec.clientId=$("f-client").value||null;
+    rec.desc=$("f-desc").value.trim();rec.due=$("f-due").value||null;
+    const newStatus=$("f-status").value;
+    if(newStatus==="paid"&&rec.status!=="paid"){rec.paidOn=new Date().toISOString().slice(0,10);confetti()}
+    if(newStatus!=="paid")rec.paidOn=null;
+    rec.status=newStatus;
+    if(!id){S.invoices.push(rec);S.invSeq++}
+  }
+  if(type==="event"){
+    const rec=id?S.events.find(x=>x.id===id):{id:uid()};
+    rec.title=$("f-title").value.trim();
+    if(!rec.title){toast("Event needs a title");return}
+    rec.date=$("f-date").value||dateKey(new Date());
+    rec.time=$("f-time").value||null;
+    rec.type=$("f-type").value;
+    rec.clientId=$("f-client").value||null;
+    rec.note=$("f-note").value.trim();
+    if(!id)S.events.push(rec);
+  }
+  if(type==="expense"){
+    const rec=id?S.expenses.find(x=>x.id===id):{id:uid()};
+    rec.amount=+$("f-amount").value||0;
+    if(!rec.amount){toast("Expense needs an amount");return}
+    rec.date=$("f-date").value||new Date().toISOString().slice(0,10);
+    rec.cat=$("f-cat").value;rec.note=$("f-note").value.trim();
+    if(!id)S.expenses.push(rec);
+  }
+  save();closeModal();renderAll();toast("Saved");
+}
+
+function deleteRecord(){
+  const{type,id}=editing;if(!id)return;
+  if(type==="client")S.clients=S.clients.filter(c=>c.id!==id);
+  if(type==="project"){S.projects=S.projects.filter(p=>p.id!==id);S.tasks=S.tasks.filter(t=>t.projId!==id)}
+  if(type==="invoice")S.invoices=S.invoices.filter(i=>i.id!==id);
+  if(type==="expense")S.expenses=S.expenses.filter(e=>e.id!==id);
+  if(type==="event")S.events=S.events.filter(e=>e.id!==id);
+  save();closeModal();renderAll();toast("Deleted");
+}
+
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+load();
+</script>
+</body>
+</html>
